@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Profile | A#100069</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0f172a',
+                            950: '#060b14', 
+                        },
+                        neu: {
+                            light: '#e0e5ec',
+                            dark: '#292d32',
+                        }
+                    },
+                    boxShadow: {
+                        'neu-light': '9px 9px 16px rgba(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5)',
+                        'neu-light-inner': 'inset 6px 6px 10px 0 rgba(163, 177, 198, 0.6), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.5)',
+                        'neu-dark': '5px 5px 10px #1a1c20, -5px -5px 10px #383e44',
+                        'neu-dark-inner': 'inset 5px 5px 10px #1a1c20, inset -5px -5px 10px #383e44',
+                        'neu-pressed-light': 'inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255, 0.5)',
+                        'neu-pressed-dark': 'inset 4px 4px 8px #1a1c20, inset -4px -4px 8px #383e44',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { overscroll-behavior-y: none; }
+        
+        /* Neumorphic Cards */
+        .glass-card {
+            background: #e0e5ec;
+            border-radius: 24px;
+            box-shadow: 12px 12px 24px rgba(163,177,198,0.6), -12px -12px 24px rgba(255,255,255,0.5);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+        }
+        .dark .glass-card {
+            background: #292d32;
+            box-shadow: 10px 10px 20px #1a1c20, -10px -10px 20px #383e44;
+            border: none;
+        }
+
+        
+        .glass-panel {
+            background: #e0e5ec;
+            border-radius: 24px;
+            box-shadow: inset 8px 8px 16px rgba(163,177,198,0.6), inset -8px -8px 16px rgba(255,255,255,0.5);
+            border: none;
+        }
+        .dark .glass-panel {
+            background: #292d32;
+            box-shadow: inset 6px 6px 12px #1a1c20, inset -6px -6px 12px #383e44;
+            border: none;
+        }
+
+        
+
+        .progress-track {
+            background: #e0e5ec;
+            border-radius: 9999px;
+            overflow: hidden;
+            height: 8px;
+            box-shadow: inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255,0.5);
+            border: none;
+        }
+        .dark .progress-track {
+            background: #292d32;
+            box-shadow: inset 4px 4px 8px #1a1c20, inset -4px -4px 8px #383e44;
+            border: none;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 9999px;
+            box-shadow: 0 0 10px currentColor;
+            transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            width: 0%; /* animate in */
+        }
+    </style>
+<!-- Theme Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden selection: bg-[#e0e5ec] dark:bg-[#292d32] text-slate-800 dark:text-slate-200 transition-colors duration-500">
+
+    <!-- Global Backgrounds -->
+    
+    
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#e0e5ec] dark:bg-[#292d32] shadow-neu-light dark:shadow-neu-dark transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
+                    <i class="fas fa-terminal text-slate-800 dark:text-slate-800 dark:text-white text-xs"></i>
+                </div>
+                <span class="font-heading font-bold text-lg text-slate-800 dark:text-slate-800 dark:text-white tracking-tight">A#100069<span class="text-blue-500 text-sm">/</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html#about" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Vision</a>
+                <a href="index.html#team" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Collective</a>
+                <a href="index.html#projects" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Ventures</a>
+                <a href="milestones.html" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Milestones</a>
+                <a href="checker.html" class="text-sm font-medium text-brand-400 hover:text-brand-300 transition-colors border-l border-black/10 dark:border-white/10 pl-8"><i class="fas fa-terminal mr-1"></i> Reward Check</a>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-4">
+                <button id="themeToggleBtn" class="w-10 h-10 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors">
+                    <i class="fas fa-sun hidden dark:block"></i>
+                    <i class="fas fa-moon block dark:hidden"></i>
+                </button>
+                <a href="index.html#team" class="hidden md:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-950 dark:bg-white text-slate-800 dark:text-brand-950 font-semibold text-sm hover:scale-105 transition-transform shadow-lg">
+                    Meet the Team
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobileToggle" class="md:hidden text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-[#e0e5ec] dark:bg-[#292d32] translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8 md:hidden">
+        <a href="index.html#about" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Vision</a>
+        <a href="index.html#team" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Collective</a>
+        <a href="index.html#projects" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Ventures</a>
+        <a href="milestones.html" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Milestones</a>
+        <a href="checker.html" class="mobile-link text-2xl font-heading font-semibold text-brand-400"><i class="fas fa-terminal mr-2"></i> Reward Check</a>
+        <button id="closeMenu" class="absolute top-6 right-6 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:text-white">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Profile Skeleton / Container -->
+    <main class="flex-grow pt-32 pb-20 px-6 relative z-10 flex items-center justify-center min-h-screen hidden" id="mainContainer">
+        <div class="w-full max-w-4xl glass-card rounded-3xl p-8 md:p-12 animate-fade-in-up">
+            
+            <div class="flex flex-col md:flex-row gap-10 items-start">
+                
+                <!-- Left: Avatar & Identity -->
+                <div class="flex-shrink-0 flex flex-col items-center md:items-start text-center md:text-left space-y-6 w-full md:w-1/3">
+                    <div id="avatarBox" class="w-40 h-40 rounded-full border-2 border-black/10 dark:border-white/10 flex items-center justify-center font-heading font-bold text-5xl shadow-[0_0_30px_rgba(255,255,255,0.05)]">
+                        --
+                    </div>
+                    
+                    <div>
+                        <div id="roleBadge" class="inline-block px-3 py-1 rounded-md border text-xs font-mono tracking-wide mb-4">
+                            --
+                        </div>
+                        <h1 id="nameEl" class="font-heading font-bold text-4xl text-slate-800 dark:text-white tracking-tight mb-2">--</h1>
+                        <p id="rollEl" class="font-mono text-lg text-slate-600 dark:text-slate-400">--</p>
+                    </div>
+
+                    <div id="socialLinks" class="flex gap-4 pt-4 border-t border-black/5 dark:border-white/5 w-full justify-center md:justify-start">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Right: Details & Stats -->
+                <div class="flex-grow w-full flex flex-col gap-8">
+                    
+                    <!-- Domain & Skills Panel -->
+                    <div class="glass-panel rounded-2xl p-6">
+                        <span class="text-xs text-slate-600 dark:text-slate-400 uppercase tracking-widest font-semibold block mb-4">Core Competency</span>
+                        <h2 id="domainEl" class="text-2xl font-heading font-bold text-slate-800 dark:text-white mb-6">--</h2>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                            <div class="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4">
+                                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Primary One</span>
+                                <span id="pOneEl" class="text-slate-200 font-medium font-mono text-sm break-words whitespace-normal leading-tight">--</span>
+                            </div>
+                            <div class="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4">
+                                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Primary Two</span>
+                                <span id="pTwoEl" class="text-slate-200 font-medium font-mono text-sm break-words whitespace-normal leading-tight">--</span>
+                            </div>
+                            <div class="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4">
+                                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Secondary One</span>
+                                <span id="sOneEl" class="text-slate-200 font-medium font-mono text-sm break-words whitespace-normal leading-tight">--</span>
+                            </div>
+                            <div class="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4">
+                                <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Secondary Two</span>
+                                <span id="sTwoEl" class="text-slate-200 font-medium font-mono text-sm break-words whitespace-normal leading-tight">--</span>
+                            </div>
+                        </div>
+                        <div class="bg-white/[0.02] border border-white/[0.05] rounded-xl p-4">
+                            <span class="text-[10px] text-slate-500 uppercase tracking-wider block mb-1">Specialization</span>
+                            <span id="specEl" class="text-slate-200 font-medium font-mono text-sm break-words whitespace-normal leading-tight">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Performance Stats -->
+                    <div class="glass-panel rounded-2xl p-6">
+                        <span class="text-xs text-slate-600 dark:text-slate-400 uppercase tracking-widest font-semibold block mb-6">Performance Metrics</span>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between items-end mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-bolt text-slate-500 text-xs"></i>
+                                        <span class="text-slate-700 dark:text-slate-300 font-medium text-sm">ACTIVITY POINT</span>
+                                    </div>
+                                    <span id="rpText" class="font-mono text-xl font-bold">--</span>
+                                </div>
+                                <div class="progress-track" style="height: 12px;">
+                                    <div id="rpFill" class="progress-fill"></div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <div class="flex justify-between items-end mb-2">
+                                    <div class="flex items-center gap-2">
+                                        <i class="fas fa-star text-slate-500 text-xs"></i>
+                                        <span class="text-slate-700 dark:text-slate-300 font-medium text-sm">Reward Point</span>
+                                    </div>
+                                    <span id="apText" class="font-mono text-xl font-bold">--</span>
+                                </div>
+                                <div class="progress-track" style="height: 12px;">
+                                    <div id="apFill" class="progress-fill opacity-70"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Event Participation -->
+                    <div class="glass-panel rounded-2xl p-6 mb-8 hidden" id="eventsPanel">
+                        <span class="text-xs text-slate-600 dark:text-slate-400 uppercase tracking-widest font-semibold block mb-6">Event Participation History</span>
+                        
+                        <div class="relative border-l border-black/10 dark:border-white/10 ml-2 pl-6 space-y-6" id="memberEvents">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </main>
+
+    <!-- Error State -->
+    <div id="errorState" class="fixed inset-0 z-50 flex items-center justify-center bg-[#121212] hidden">
+        <div class="text-center">
+            <i class="fas fa-user-slash text-4xl text-slate-600 mb-4"></i>
+            <h2 class="text-2xl font-heading font-bold text-slate-800 dark:text-white mb-2">User Not Found</h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-6">The requested profile could not be located.</p>
+            <a href="index.html" class="px-6 py-3 bg-black/10 dark:bg-white/10 hover:bg-white/20 text-slate-800 dark:text-white rounded-lg transition-colors border border-black/10 dark:border-white/10">Return Home</a>
+        </div>
+    </div>
+
+    <!-- Data Injection -->
+    <script src="data.js?v=2"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const params = new URLSearchParams(window.location.search);
+            const roll = params.get('roll');
+            
+            if (!roll || !members) {
+                document.getElementById('errorState').classList.remove('hidden');
+                return;
+            }
+
+            const me = members.find(m => m.roll === roll);
+            
+            if (!me) {
+                document.getElementById('errorState').classList.remove('hidden');
+                return;
+            }
+
+            // Determine Palette based on index in array or role
+            const idx = members.findIndex(m => m.roll === roll);
+            const palette = colorPalette[idx % colorPalette.length];
+
+            // Setup Details
+            document.getElementById('nameEl').textContent = me.name;
+            document.getElementById('rollEl').textContent = me.roll;
+            document.getElementById('domainEl').textContent = me.domain;
+            document.getElementById('pOneEl').textContent = me.primaryOne;
+            document.getElementById('pTwoEl').textContent = me.primaryTwo;
+            document.getElementById('sOneEl').textContent = me.secondaryOne;
+            document.getElementById('sTwoEl').textContent = me.secondaryTwo;
+            document.getElementById('specEl').textContent = me.specialization;
+            
+            // Avatar
+            const avatar = document.getElementById('avatarBox');
+            avatar.textContent = me.abbr;
+            avatar.className = `w-40 h-40 rounded-full border-2 flex items-center justify-center font-heading font-bold text-6xl shadow-[0_0_40px_rgba(255,255,255,0.05)] ${palette.light} ${palette.border} ${palette.text}`;
+            
+            // Role Badge
+            const badge = document.getElementById('roleBadge');
+            badge.textContent = me.roles[0];
+            badge.className = `inline-block px-3 py-1 rounded-md border text-xs font-mono tracking-wide mb-4 ${getRoleColor(me.roles[0])}`;
+
+            // Progress Bars
+            const rpFill = document.getElementById('rpFill');
+            const apFill = document.getElementById('apFill');
+            document.getElementById('rpText').textContent = me.rp.toLocaleString();
+            document.getElementById('rpText').className = `font-mono text-2xl font-bold ${palette.text}`;
+            document.getElementById('apText').textContent = me.ap.toLocaleString();
+            document.getElementById('apText').className = `font-mono text-2xl font-bold ${palette.text}`;
+
+            rpFill.className = `progress-fill ${palette.bg}`;
+            apFill.className = `progress-fill ${palette.bg} opacity-70`;
+
+            // Setup Socials
+            const socialsHtml = [];
+            if(me.gh && me.gh !== 'NIL') socialsHtml.push(`<a href="${me.gh}" target="_blank" class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:text-white hover:bg-white/20 transition-all text-xl"><i class="fab fa-github"></i></a>`);
+            if(me.lc && me.lc !== 'NIL') socialsHtml.push(`<a href="${me.lc}" target="_blank" class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-[#ffa116] hover:bg-white/20 transition-all text-xl"><i class="fas fa-code"></i></a>`);
+            if(me.hr && me.hr !== 'NIL') socialsHtml.push(`<a href="${me.hr}" target="_blank" class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-[#00ea64] hover:bg-white/20 transition-all text-xl"><i class="fab fa-hackerrank"></i></a>`);
+            socialsHtml.push(`<a href="${me.in}" target="_blank" class="w-12 h-12 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:text-[#0a66c2] hover:bg-white/20 transition-all text-xl"><i class="fab fa-linkedin-in"></i></a>`);
+            
+            document.getElementById('socialLinks').innerHTML = socialsHtml.join('');
+
+            // Reveal Page and Trigger Animations
+            document.getElementById('mainContainer').classList.remove('hidden');
+
+            setTimeout(() => {
+                const rpPerc = Math.min(100, Math.round((me.rp / 15000) * 100));
+                const apPerc = Math.min(100, Math.round((me.ap / 15000) * 100));
+                rpFill.style.width = rpPerc + '%';
+                apFill.style.width = apPerc + '%';
+            }, 100);
+
+            // Render Events
+            if (typeof events !== 'undefined') {
+                const myEvents = events.filter(e => e.participants.map(p => p.toUpperCase().trim()).includes(me.name.toUpperCase().trim()));
+                
+                if (myEvents.length > 0) {
+                    document.getElementById('eventsPanel').classList.remove('hidden');
+                    document.getElementById('memberEvents').innerHTML = myEvents.map((ev, i) => {
+                        const epalette = colorPalette[i % colorPalette.length];
+                        return `
+                        <div class="relative">
+                            <div class="absolute -left-[29px] top-1 w-2.5 h-2.5 rounded-full ${epalette.bg} border-2 border-[#121212] shadow-[0_0_8px_currentColor]"></div>
+                            <h4 class="text-slate-800 dark:text-white font-heading font-semibold text-sm mb-1">${ev.title}</h4>
+                            <span class="text-[10px] text-slate-600 dark:text-slate-400 font-mono block"><i class="fas fa-location-dot mr-1"></i> ${ev.location.replace('"', '').replace('"', '')}</span>
+                        </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+        });
+    </script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    if (document.documentElement.classList.contains('dark')) {
+                        localStorage.theme = 'light';
+                        document.documentElement.classList.remove('dark');
+                    } else {
+                        localStorage.theme = 'dark';
+                        document.documentElement.classList.add('dark');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

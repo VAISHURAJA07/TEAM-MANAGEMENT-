@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reward Tracker | A#100069</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Config -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            900: '#0f172a',
+                            950: '#060b14', 
+                        },
+                        neu: {
+                            light: '#e0e5ec',
+                            dark: '#292d32',
+                        }
+                    },
+                    boxShadow: {
+                        'neu-light': '9px 9px 16px rgba(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5)',
+                        'neu-light-inner': 'inset 6px 6px 10px 0 rgba(163, 177, 198, 0.6), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.5)',
+                        'neu-dark': '5px 5px 10px #1a1c20, -5px -5px 10px #383e44',
+                        'neu-dark-inner': 'inset 5px 5px 10px #1a1c20, inset -5px -5px 10px #383e44',
+                        'neu-pressed-light': 'inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255, 0.5)',
+                        'neu-pressed-dark': 'inset 4px 4px 8px #1a1c20, inset -4px -4px 8px #383e44',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body { overscroll-behavior-y: none; }
+        
+        
+
+        .terminal-window {
+            background: linear-gradient(180deg, rgba(6, 11, 20, 0.95) 0%, rgba(6, 11, 20, 0.8) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+        }
+
+        .terminal-header {
+            background: rgba(255, 255, 255, 0.03);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .crteffect {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.15;
+        }
+
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-left-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+    </style>
+<!-- Theme Init -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col relative overflow-x-hidden selection: bg-[#e0e5ec] dark:bg-[#292d32] text-slate-800 dark:text-slate-200 transition-colors duration-500">
+
+    <!-- Global Backgrounds -->
+    
+    
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#e0e5ec] dark:bg-[#292d32] shadow-neu-light dark:shadow-neu-dark transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
+                    <i class="fas fa-terminal text-slate-800 dark:text-slate-800 dark:text-white text-xs"></i>
+                </div>
+                <span class="font-heading font-bold text-lg text-slate-800 dark:text-slate-800 dark:text-white tracking-tight">A#100069<span class="text-blue-500 text-sm">/</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html#about" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Vision</a>
+                <a href="index.html#team" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Collective</a>
+                <a href="index.html#projects" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Ventures</a>
+                <a href="milestones.html" class="text-sm font-medium text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors">Milestones</a>
+                <a href="checker.html" class="text-sm font-medium text-brand-400 hover:text-brand-300 transition-colors border-l border-black/10 dark:border-white/10 pl-8"><i class="fas fa-terminal mr-1"></i> Reward Check</a>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-4">
+                <button id="themeToggleBtn" class="w-10 h-10 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors">
+                    <i class="fas fa-sun hidden dark:block"></i>
+                    <i class="fas fa-moon block dark:hidden"></i>
+                </button>
+                <a href="index.html#team" class="hidden md:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-950 dark:bg-white text-slate-800 dark:text-brand-950 font-semibold text-sm hover:scale-105 transition-transform shadow-lg">
+                    Meet the Team
+                </a>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button id="mobileToggle" class="md:hidden text-slate-700 dark:text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-slate-800 dark:text-white transition-colors focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-[60] bg-[#e0e5ec] dark:bg-[#292d32] translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8 md:hidden">
+        <a href="index.html#about" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Vision</a>
+        <a href="index.html#team" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Collective</a>
+        <a href="index.html#projects" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Ventures</a>
+        <a href="milestones.html" class="mobile-link text-2xl font-heading font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-800 dark:text-white">Milestones</a>
+        <a href="checker.html" class="mobile-link text-2xl font-heading font-semibold text-brand-400"><i class="fas fa-terminal mr-2"></i> Reward Check</a>
+        <button id="closeMenu" class="absolute top-6 right-6 text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:text-white">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+    </div>
+
+    <!-- Interface -->
+    <main class="flex-grow pt-32 pb-20 px-6 relative z-10 flex flex-col items-center min-h-screen">
+        
+        <div class="w-full max-w-4xl text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-heading font-bold text-slate-800 dark:text-white mb-4 tracking-tight">Reward Node Uplink</h1>
+            <p class="text-slate-600 dark:text-slate-400 max-w-lg mx-auto">Interface directly with the Hugging Face Gradio sub-system to retrieve live student metrics instantly.</p>
+        </div>
+
+        <div class="w-full max-w-3xl terminal-window rounded-2xl overflow-hidden relative">
+            <div class="crteffect"></div>
+            
+            <!-- Window Header -->
+            <div class="terminal-header px-4 py-3 flex items-center justify-between">
+                <div class="flex gap-2">
+                    <div class="w-3 h-3 rounded-full bg-red-500 opacity-50"></div>
+                    <div class="w-3 h-3 rounded-full bg-yellow-500 opacity-50"></div>
+                    <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                </div>
+                <div class="text-xs font-mono text-slate-500">root@a100069:~</div>
+                <div class="w-10"></div> <!-- Spacer for balance -->
+            </div>
+
+            <div class="p-6 md:p-8 relative z-20">
+                <!-- Search Form -->
+                <form id="searchForm" class="flex flex-col sm:flex-row gap-3 mb-8">
+                    <span class="font-mono text-brand-400 flex items-center font-bold mr-2">></span>
+                    <input type="text" id="rollInput" required class="flex-grow bg-black/30 border border-black/10 dark:border-white/10 rounded-lg px-4 py-3 text-slate-800 dark:text-white font-mono focus:outline-none focus:border-brand-500/50 transition-colors placeholder:text-slate-600" placeholder="ENTER ROLL_NO ARG (e.g. 7376241CS446)">
+                    <button type="submit" id="searchBtn" class="bg-brand-500/20 border border-brand-500/40 hover:bg-brand-500/40 text-brand-300 font-mono font-semibold px-6 py-3 rounded-lg transition-colors flex items-center justify-center min-w-[120px]">
+                        EXECUTE
+                    </button>
+                </form>
+
+                <!-- Output Display -->
+                <div class="bg-black/40 border border-black/5 dark:border-white/5 rounded-lg p-6 min-h-[300px] overflow-x-auto relative">
+                    <div id="outputWindow" class="font-mono text-sm leading-relaxed whitespace-pre font-medium text-emerald-400">
+Awaiting argument parameter...<span class="cursor-blink">|</span></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-black/5 dark:border-white/5 relative z-10 w-full mt-auto">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-white text-brand-950 flex items-center justify-center">
+                    <i class="fas fa-terminal text-[10px]"></i>
+                </div>
+                <div>
+                    <div class="font-heading font-bold text-slate-800 dark:text-white text-sm">A#100069<span class="text-slate-500">_</span></div>
+                    <div class="text-slate-500 font-mono text-[10px] mt-0.5">EST. 2024</div>
+                </div>
+            </div>
+            
+            <div class="text-slate-500 text-sm">
+                Engineered with precision. <span class="text-slate-700 dark:text-slate-300">Vaishuraja E</span> & Collective Core.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script Layer -->
+    <script>
+        const form = document.getElementById('searchForm');
+        const rollInput = document.getElementById('rollInput');
+        const outputWindow = document.getElementById('outputWindow');
+        const searchBtn = document.getElementById('searchBtn');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const roll = rollInput.value.trim().toUpperCase();
+            
+            if (!roll) return;
+
+            // UI Loading state
+            rollInput.disabled = true;
+            searchBtn.disabled = true;
+            searchBtn.innerHTML = '<div class="spinner"></div>';
+            outputWindow.innerHTML = `<span class="text-slate-600 dark:text-slate-400">> Polling Hugging Face Space API...</span>\n<span class="text-blue-400">> Handshake initiated.</span>\n<span class="text-orange-400">> Querying ${roll}...</span><span class="cursor-blink">|</span>`;
+
+            try {
+                // 1. Post to Gradio call/ endpoint
+                const postResponse = await fetch("https://praneshjs-rewardpointssite.hf.space/gradio_api/call/search_student", {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ data: [roll] })
+                });
+
+                if (!postResponse.ok) {
+                    throw new Error(`Pipeline refused connection: ${postResponse.status}`);
+                }
+
+                const postData = await postResponse.json();
+                const eventId = postData.event_id;
+
+                if (!eventId) {
+                    throw new Error("Pipeline returned empty token block.");
+                }
+
+                outputWindow.innerHTML = `<span class="text-slate-600 dark:text-slate-400">> Polling Hugging Face Space API...</span>\n<span class="text-blue-400">> Handshake initiated.</span>\n<span class="text-orange-400">> Querying ${roll}...</span>\n<span class="text-emerald-400">> Listening on EventStream [TOK: ${eventId.substring(0,6)}...]</span>\n<span class="cursor-blink">|</span>`;
+
+                // 2. Read SSE stream
+                const sseUrl = `https://praneshjs-rewardpointssite.hf.space/gradio_api/call/search_student/${eventId}`;
+                const eventSource = new EventSource(sseUrl);
+
+                eventSource.addEventListener('complete', (e) => {
+                    // Close stream instantly as we got complete
+                    eventSource.close();
+                    
+                    try {
+                        const parsed = JSON.parse(e.data);
+                        // The gradio data is an array where parsed[0] is the output string
+                        const finalString = parsed[0];
+                        
+                        // Sanitize string to HTML safely but preserve formatting
+                        const escaped = finalString.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+                        
+                        if (escaped.trim() === "Student details not found.") {
+                            outputWindow.innerHTML = `<span class="text-red-400">ERROR [404]: Entity '${roll}' not found in registry.</span>\n\nAwaiting argument parameter...<span class="cursor-blink">|</span>`;
+                        } else {
+                            outputWindow.innerHTML = `<span class="text-emerald-400">${escaped}</span>\n\n<span class="text-slate-500">> Process Terminated.</span><span class="cursor-blink">|</span>`;
+                        }
+                    } catch(err) {
+                        outputWindow.innerHTML = `<span class="text-red-400">CRITICAL ERROR: Stream corruption detected.</span>\n\nAwaiting argument parameter...<span class="cursor-blink">|</span>`;
+                    }
+                    
+                    resetForm();
+                });
+
+                eventSource.addEventListener('error', (e) => {
+                    // Only close and error if the stream breaks unusually before completion
+                    if(eventSource.readyState === EventSource.CLOSED) return;
+                    eventSource.close();
+                    outputWindow.innerHTML = `<span class="text-red-400">NETWORK SEVERED: Stream host dropped connection.</span>\n\nAwaiting argument parameter...<span class="cursor-blink">|</span>`;
+                    resetForm();
+                });
+
+            } catch(error) {
+                outputWindow.innerHTML = `<span class="text-red-400">EXCEPTION RUNTIME_ERR: ${error.message}</span>\n\nAwaiting argument parameter...<span class="cursor-blink">|</span>`;
+                resetForm();
+            }
+        });
+
+        function resetForm() {
+            rollInput.disabled = false;
+            searchBtn.disabled = false;
+            searchBtn.innerHTML = 'EXECUTE';
+            rollInput.focus();
+        }
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenuBtn = document.getElementById('closeMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full');
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+        });
+    </script>
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const themeToggleBtn = document.getElementById('themeToggleBtn');
+            if (themeToggleBtn) {
+                themeToggleBtn.addEventListener('click', () => {
+                    if (document.documentElement.classList.contains('dark')) {
+                        localStorage.theme = 'light';
+                        document.documentElement.classList.remove('dark');
+                    } else {
+                        localStorage.theme = 'dark';
+                        document.documentElement.classList.add('dark');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

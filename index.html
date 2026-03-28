@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A#100069 | Innovating the Future</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            900: '#1e3a8a',
+                            950: '#060b14',
+                        },
+                        neu: {
+                            light: '#e0e5ec',
+                            dark: '#292d32',
+                        }
+                    },
+                    boxShadow: {
+                        'neu-light': '9px 9px 16px rgba(163,177,198,0.6), -9px -9px 16px rgba(255,255,255, 0.5)',
+                        'neu-light-inner': 'inset 6px 6px 10px 0 rgba(163, 177, 198, 0.6), inset -6px -6px 10px 0 rgba(255, 255, 255, 0.5)',
+                        'neu-dark': '5px 5px 10px #1a1c20, -5px -5px 10px #383e44',
+                        'neu-dark-inner': 'inset 5px 5px 10px #1a1c20, inset -5px -5px 10px #383e44',
+                        'neu-pressed-light': 'inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255, 0.5)',
+                        'neu-pressed-dark': 'inset 4px 4px 8px #1a1c20, inset -4px -4px 8px #383e44',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'reveal': 'reveal 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        reveal: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body {
+            overscroll-behavior-y: none;
+        }
+        
+        /* Subtle Mesh Gradient Background */
+        .mesh-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background-image: 
+                radial-gradient(ellipse at 10% 0%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 90% 100%, rgba(16, 185, 129, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(139, 92, 246, 0.08) 0%, transparent 60%);
+            background-attachment: fixed;
+            pointer-events: none;
+        }
+
+        /* Ambient Noise Overlay to remove color banding */
+        .mesh-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+        }
+
+        /* Neumorphic Surface */
+        .glass-card {
+            background: #e0e5ec;
+            border-radius: 16px;
+            box-shadow: 9px 9px 16px rgba(163,177,198,0.6), -9px -9px 16px rgba(255,255,255,0.5);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border: none;
+        }
+        .glass-card:hover {
+            box-shadow: 12px 12px 20px rgba(163,177,198,0.7), -12px -12px 20px rgba(255,255,255,0.6);
+            transform: translateY(-2px);
+        }
+        .dark .glass-card {
+            background: #292d32;
+            box-shadow: 5px 5px 10px #1a1c20, -5px -5px 10px #383e44;
+            border: none;
+        }
+        .dark .glass-card:hover {
+            box-shadow: 8px 8px 15px #1a1c20, -8px -8px 15px #383e44;
+        }
+
+
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+        /* Progress Bar */
+        .progress-track {
+            background: #e0e5ec;
+            border-radius: 999px;
+            overflow: hidden;
+            height: 6px;
+            box-shadow: inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+        .dark .progress-track {
+            background: #292d32;
+            box-shadow: inset 4px 4px 8px #1a1c20, inset -4px -4px 8px #383e44;
+        }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Text Gradients */
+        .text-gradient {
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gradient-primary { background-image: linear-gradient(to right, #60a5fa, #34d399); }
+        .gradient-purple { background-image: linear-gradient(to right, #c084fc, #818cf8); }
+        .gradient-orange { background-image: linear-gradient(to right, #fbbf24, #f87171); }
+
+        /* Filter Tabs */
+        .filter-tab {
+            transition: all 0.3s ease;
+        }
+        .filter-tab.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Timeline */
+        .timeline-node {
+            position: absolute;
+            left: 0;
+            top: 24px;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid;
+            background: #060b14;
+            transition: all 0.3s ease;
+        }
+
+        .reveal-node {
+            opacity: 1; /* Guaranteed visibility */
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        /* Button micro-interactions */
+        .btn-premium {
+            background: #e0e5ec;
+            box-shadow: 6px 6px 12px rgba(163,177,198,0.6), -6px -6px 12px rgba(255,255,255,0.5);
+            color: #475569 !important;
+            transition: all 0.3s ease;
+            text-shadow: none;
+            border: none;
+        }
+        .dark .btn-premium {
+            background: #292d32;
+            box-shadow: 4px 4px 8px #1a1c20, -4px -4px 8px #383e44;
+            color: #cbd5e1 !important;
+        }
+        .btn-premium:active {
+            box-shadow: inset 4px 4px 8px rgba(163,177,198,0.6), inset -4px -4px 8px rgba(255,255,255,0.5);
+        }
+        .dark .btn-premium:active {
+            box-shadow: inset 4px 4px 8px #1a1c20, inset -4px -4px 8px #383e44;
+        }
+    
+    </style>
+    
+    <!-- Theme Switcher Logic -->
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</head>
+<body class="antialiased selection: selection:text-white  dark: transition-colors duration-500 text-slate-800 dark:text-slate-200 bg-[#e0e5ec] dark:bg-[#292d32]">
+
+    
+    
+    <!-- 3D Earth Globe Container -->
+    <div class="fixed top-1/2 right-[-20%] md:right-0 transform -translate-y-1/2 w-[600px] h-[600px] md:w-[800px] md:h-[800px] pointer-events-none z-0 opacity-20 dark:opacity-40 transition-opacity duration-1000 mix-blend-multiply dark:mix-blend-screen">
+        <canvas id="earthCanvas" class="hidden" class="w-full h-full"></canvas>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[#e0e5ec] dark:bg-[#292d32] shadow-neu-light dark:shadow-neu-dark transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3 group">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
+                    <i class="fas fa-terminal text-slate-800 dark:text-white text-xs"></i>
+                </div>
+                <span class="font-heading font-bold text-lg text-slate-800 dark:text-white tracking-tight">A#100069<span class="text-blue-500 text-sm">/</span></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="index.html#about" class="text-sm font-medium text-slate-800 dark:text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-800 dark:text-white transition-colors">Vision</a>
+                <a href="index.html#team" class="text-sm font-medium text-slate-800 dark:text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-800 dark:text-white transition-colors">Collective</a>
+                <a href="index.html#projects" class="text-sm font-medium text-slate-800 dark:text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-800 dark:text-white transition-colors">Ventures</a>
+                <a href="milestones.html" class="text-sm font-medium text-slate-800 dark:text-slate-700 dark:text-slate-300 hover:text-brand-600 dark:hover:text-slate-800 dark:text-white transition-colors">Milestones</a>
+                <a href="checker.html" class="text-sm font-medium text-brand-600 dark:text-brand-400 hover:text-brand-500 dark:hover:text-brand-300 transition-colors border-l border-slate-300 dark:border-white/10 pl-8"><i class="fas fa-terminal mr-1"></i> Reward Check</a>
+            </div>
+
+            <!-- Header Actions -->
+            <div class="flex items-center gap-4">
+                <!-- Theme Switch -->
+                <button id="themeToggleBtn" class="w-10 h-10 rounded-full flex items-center justify-center bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-amber-500 dark:hover:text-amber-400 transition-colors">
+                    <i class="fas fa-sun hidden dark:block"></i>
+                    <i class="fas fa-moon block dark:hidden"></i>
+                </button>
+
+                <!-- CTA -->
+                <a href="index.html#team" class="hidden md:inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-brand-950 dark:bg-white text-slate-800 dark:text-white dark:text-brand-950 font-semibold text-sm hover:scale-105 transition-transform shadow-lg">
+                    Meet the Team
+                </a>
+
+                <!-- Mobile Toggle -->
+                <button id="mobileToggle" class="md:hidden text-slate-500 dark:text-slate-700 dark:text-slate-300 hover:text-brand-950 dark:hover:text-slate-800 dark:text-white transition-colors focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobileMenu" class="fixed inset-0 z-40 bg-[#e0e5ec] dark:bg-[#292d32] translate-x-full transition-transform duration-300 flex flex-col justify-center items-center gap-8 md:hidden">
+        <a href="index.html#about" class="mobile-link text-2xl font-heading font-semibold text-slate-300 hover:text-white">Vision</a>
+        <a href="index.html#team" class="mobile-link text-2xl font-heading font-semibold text-slate-300 hover:text-white">Collective</a>
+        <a href="index.html#projects" class="mobile-link text-2xl font-heading font-semibold text-slate-300 hover:text-white">Ventures</a>
+        <a href="milestones.html" class="mobile-link text-2xl font-heading font-semibold text-slate-300 hover:text-white">Milestones</a>
+        <a href="checker.html" class="mobile-link text-2xl font-heading font-semibold text-brand-400"><i class="fas fa-terminal mr-2"></i> Reward Check</a>
+        <button id="closeMenu" class="absolute top-6 right-6 text-slate-400 hover:text-white">
+            <i class="fas fa-times text-2xl"></i>
+        </button>
+    </div>
+
+
+
+    <!-- About Section -->
+    <section id="about" class="py-24 px-6 relative z-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="reveal-node">
+                    <h2 class="font-heading text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-6">Synergy of Disciplines</h2>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed mb-6 text-lg">
+                        We are a specialized tech team born from the Computer Science department. Our strength lies in our multifaceted approach—combining rigorous academic research with pragmatic software engineering.
+                    </p>
+                    <p class="text-slate-600 dark:text-slate-400 leading-relaxed text-lg">
+                        Structured into three dynamic cohorts: <span class="text-slate-900 dark:text-white font-medium">Development</span>, <span class="text-slate-900 dark:text-white font-medium">Research</span>, and <span class="text-slate-900 dark:text-white font-medium">UI/UX</span>. We tackle complex challenges ranging from decentralized finance to autonomous drone analytics.
+                    </p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4 reveal-node" style="animation-delay: 0.2s;">
+                    <!-- Skill Tile 1 -->
+                    <div class="glass-card p-6 rounded-2xl group">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/10 border border-blue-500/20 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-layer-group text-lg"></i>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold text-slate-900 dark:text-white mb-2">Development</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Full-stack, blockchain, and embedded systems engineering.</p>
+                    </div>
+                    <!-- Skill Tile 2 -->
+                    <div class="glass-card p-6 rounded-2xl group">
+                        <div class="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-microscope text-lg"></i>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold text-slate-900 dark:text-white mb-2">Research</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">R&D in AI, Signal Processing, and high-performance computing.</p>
+                    </div>
+                    <!-- Skill Tile 3 -->
+                    <div class="glass-card p-6 rounded-2xl group">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-wand-magic-sparkles text-lg"></i>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold text-slate-900 dark:text-white mb-2">Experience</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Crafting intuitive, highly polished human-computer interfaces.</p>
+                    </div>
+                    <!-- Skill Tile 4 -->
+                    <div class="glass-card p-6 rounded-2xl group">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/10 border border-orange-500/20 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                            <i class="fas fa-flag-checkered text-lg"></i>
+                        </div>
+                        <h3 class="font-heading text-lg font-semibold text-slate-900 dark:text-white mb-2">Competition</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400">Consistent finalists at premier national hackathons.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="py-24 px-6 relative z-10 border-t border-slate-200 dark:border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-node">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">The Collective</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-lg">A roster of 15 specialists crafting the future.</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="flex flex-wrap justify-center gap-2 mb-12 reveal-node">
+                <button class="filter-tab active px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="all">All</button>
+                <button class="filter-tab px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="DEVELOPMENT TEAM">Development</button>
+                <button class="filter-tab px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="RESEARCH TEAM">Research</button>
+                <button class="filter-tab px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="MARKETING TEAM">Marketing</button>
+                <button class="filter-tab px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="PRESENTATION TEAM">Presentation</button>
+                <button class="filter-tab px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="PPT & UI/UX DEVELOPER">UI/UX</button>
+                <button class="filter-tab px-5 py-2 rounded-full border border-slate-300 dark:border-white/10 text-sm font-medium hover:bg-slate-100 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300" data-filter="IPR TEAM">IPR</button>
+            </div>
+
+            <!-- Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="teamGrid">
+                <!-- Javascript will inject cards here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 px-6 relative z-10 border-t border-slate-200 dark:border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 reveal-node">
+                <h2 class="font-heading text-3xl md:text-5xl font-bold text-slate-900 dark:text-white mb-4">Core Ventures</h2>
+                <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto text-lg">Proprietary platforms under active development.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="glass-card rounded-2xl p-8 reveal-node flex flex-col h-full group">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-leaf text-emerald-600 dark:text-emerald-400 text-xl"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full border border-slate-300 dark:border-white/10 bg-black/5 dark:bg-white/5 text-xs font-medium text-slate-800 dark:text-white">Active</span>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3">Agro-Sentinel</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8 flex-grow">
+                        Real-time agricultural intelligence leveraging Generative AI and drone telemetry for precision crop health monitoring, disease detection, and autonomous yield forecasting.
+                    </p>
+                    <div class="pt-6 border-t border-slate-200 dark:border-white/5">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">TensorFlow</span>
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">Python</span>
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">Flutter</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-2xl p-8 reveal-node flex flex-col h-full group" style="animation-delay: 0.1s;">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-network-wired text-blue-600 dark:text-blue-400 text-xl"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full border border-slate-300 dark:border-white/10 bg-black/5 dark:bg-white/5 text-xs font-medium text-slate-800 dark:text-white">Active</span>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3">Omni-Link</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8 flex-grow">
+                        An advanced AIoT edge-controller abstracting physical hardware into decentralized micro-services. Built to monetize idle compute and sensor assets within the gig economy.
+                    </p>
+                    <div class="pt-6 border-t border-slate-200 dark:border-white/5">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">Rust</span>
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">Edge AI</span>
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">Solidity</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="glass-card rounded-2xl p-8 reveal-node flex flex-col h-full group" style="animation-delay: 0.2s;">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i class="fas fa-mountain text-orange-600 dark:text-orange-400 text-xl"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full border border-slate-300 dark:border-white/10 bg-black/5 dark:bg-white/5 text-xs font-medium text-slate-800 dark:text-white">Active</span>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-slate-900 dark:text-white mb-3">GeoGuard</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed mb-8 flex-grow">
+                        Next-gen topological monitoring framework utilizing autonomous sub-surface swarm robotics and seismic ML models for predictive infrastructure degradation tracking.
+                    </p>
+                    <div class="pt-6 border-t border-slate-200 dark:border-white/5">
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">C++</span>
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">Computer Vision</span>
+                            <span class="px-2.5 py-1 rounded-md bg-black/5 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs text-slate-700 dark:text-slate-300">VLSI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Migrated to milestones.html -->
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-slate-200 dark:border-white/5 relative z-10">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-8 h-8 rounded bg-brand-950 dark:bg-white text-white dark:text-brand-950 flex items-center justify-center">
+                    <i class="fas fa-terminal text-[10px]"></i>
+                </div>
+                <div>
+                    <div class="font-heading font-bold text-slate-900 dark:text-white text-sm">A#100069<span class="text-slate-500">_</span></div>
+                    <div class="text-slate-500 font-mono text-[10px] mt-0.5">EST. 2024</div>
+                </div>
+            </div>
+            
+            <div class="text-slate-500 text-sm">
+                Engineered with precision. <span class="text-slate-700 dark:text-slate-300">Vaishuraja E</span> & Collective Core.
+            </div>
+            
+            <div class="flex gap-4 text-slate-400">
+                <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-slate-900 dark:hover:text-white transition-colors"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Team Data & Rendering Script -->
+    <!-- Shared Data -->
+    <script src="data.js?v=2"></script>
+
+    <!-- Team Rendering Script -->
+    <script>
+        const teamGrid = document.getElementById('teamGrid');
+
+        function renderTeam(filter = 'all') {
+            const filtered = filter === 'all' ? members : members.filter(m => m.roles.includes(filter));
+            
+            teamGrid.innerHTML = filtered.map((m, idx) => {
+                const palette = colorPalette[idx % colorPalette.length];
+                const rpPerc = Math.min(100, Math.round((m.rp / 15000) * 100)); // Scaled for high scores
+                const apPerc = Math.min(100, Math.round((m.ap / 15000) * 100));
+                
+                return `
+                <div onclick="if(!event.target.closest('a')) window.location.href='profile.html?roll=${m.roll}'" class="glass-card rounded-2xl p-6 flex flex-col reveal-node cursor-pointer group hover:-translate-y-1 hover:border-black/20 dark:hover:border-white/20 hover:shadow-[0_0_20px_rgba(0,0,0,0.05)] dark:hover:shadow-[0_0_20px_rgba(255,255,255,0.05)] transition-all duration-300 relative" style="animation-delay: ${idx * 0.05}s">
+                    
+                    <div class="absolute top-5 right-5 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <i class="fas fa-arrow-right text-black/30 dark:text-white/30 text-sm"></i>
+                    </div>
+
+                    <div class="flex flex-col mb-5">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="w-12 h-12 rounded-full ${palette.light} border ${palette.border} flex items-center justify-center font-heading font-bold ${palette.text}">
+                                ${m.abbr}
+                            </div>
+                            <span class="px-2.5 py-1 rounded-md border text-[10px] font-mono tracking-wide ${getRoleColor(m.roles[0])}">
+                                ${m.roles[0]}
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-slate-900 dark:text-white text-lg">${m.name}</h3>
+                        <p class="font-mono text-xs text-slate-600 dark:text-slate-400 mt-0.5">${m.roll}</p>
+                    </div>
+
+                    <div class="bg-black/[0.03] dark:bg-white/[0.03] border border-black/[0.05] dark:border-white/[0.05] rounded-xl p-3 mb-5">
+                        <span class="text-xs text-slate-500 dark:text-slate-400 block mb-1">Domain & Core</span>
+                        <p class="text-sm font-medium text-slate-800 dark:text-white mb-2">${m.domain}</p>
+                        <div class="flex flex-wrap gap-2 mt-2">
+                            <span class="px-2 py-0.5 rounded border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] text-[10px] text-slate-700 dark:text-slate-300">P1: ${m.primaryOne}</span>
+                            <span class="px-2 py-0.5 rounded border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] text-[10px] text-slate-700 dark:text-slate-300">P2: ${m.primaryTwo}</span>
+                            <span class="px-2 py-0.5 rounded border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] text-[10px] text-slate-700 dark:text-slate-300">S1: ${m.secondaryOne}</span>
+                            <span class="px-2 py-0.5 rounded border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] text-[10px] text-slate-700 dark:text-slate-300">S2: ${m.secondaryTwo}</span>
+                            <span class="px-2 py-0.5 rounded border border-black/5 dark:border-white/5 bg-black/[0.02] dark:bg-white/[0.02] text-[10px] text-slate-700 dark:text-slate-300">Spec: ${m.specialization}</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mt-auto">
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1.5 font-medium">
+                                <span class="text-slate-600 dark:text-slate-400 uppercase tracking-wider">ACTIVITY POINT</span>
+                                <span class="${palette.text} font-mono">${m.rp}</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill ${palette.bg}" style="width: ${rpPerc}%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-[11px] mb-1.5 font-medium">
+                                <span class="text-slate-600 dark:text-slate-400 uppercase tracking-wider">Reward Point</span>
+                                <span class="${palette.text} font-mono">${m.ap}</span>
+                            </div>
+                            <div class="progress-track">
+                                <div class="progress-fill ${palette.bg} opacity-70" style="width: ${apPerc}%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-2.5 mt-5 pt-4 border-t border-black/5 dark:border-white/5">
+                        ${m.gh && m.gh !== 'NIL' ? `<a href="${m.gh}" target="_blank" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:shadow-[0_0_10px_rgba(0,0,0,0.1)] dark:hover:shadow-[0_0_10px_rgba(255,255,255,0.2)] transition-all flex-shrink-0" title="GitHub"><i class="fab fa-github"></i></a>` : ''}
+                        ${m.lc && m.lc !== 'NIL' ? `<a href="${m.lc}" target="_blank" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-[#ffa116] hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:shadow-[0_0_10px_rgba(255,161,22,0.3)] transition-all flex-shrink-0" title="LeetCode"><i class="fas fa-code"></i></a>` : ''}
+                        ${m.hr && m.hr !== 'NIL' ? `<a href="${m.hr}" target="_blank" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-[#00ea64] hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:shadow-[0_0_10px_rgba(0,234,100,0.3)] transition-all flex-shrink-0" title="HackerRank"><i class="fab fa-hackerrank"></i></a>` : ''}
+                        <a href="${m.in}" target="_blank" class="w-8 h-8 rounded-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-[#0a66c2] hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/20 dark:hover:border-white/20 hover:shadow-[0_0_10px_rgba(10,102,194,0.3)] transition-all flex-shrink-0" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTeam();
+        });
+
+        // Handle filtering
+        document.querySelectorAll('.filter-tab').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                renderTeam(e.target.dataset.filter);
+                
+                // Trigger reveal animations again
+                const nodes = document.querySelectorAll('#teamGrid .reveal-node');
+                nodes.forEach(n => {
+                    n.style.animation = 'none';
+                    n.offsetHeight; /* trigger reflow */
+                    n.style.animation = null; 
+                });
+            });
+        });
+
+        // Scroll observer for reveal animations bounds
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.reveal-node').forEach(node => {
+            node.style.animationPlayState = 'paused';
+            observer.observe(node);
+        });
+
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobileToggle'); // Renamed from mToggle to match existing ID
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenuBtn = document.getElementById('closeMenu'); // Renamed from cMenu to be more descriptive
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.remove('translate-x-full'); // Assuming 'translate-x-full' hides it
+        });
+
+        closeMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full'); // Assuming 'translate-x-full' hides it
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+        });
+    </script>
+
+    <!-- Theme & Globe Core Engine -->
+    <script type="module">
+        import createGlobe from 'https://cdn.skypack.dev/cobe';
+
+        // 1. Theme Switcher Logic
+        const themeToggleBtn = document.getElementById('themeToggleBtn');
+
+        function updateTheme() {
+            if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+                if (window.globeRenderer) window.globeRenderer.setDark(1);
+            } else {
+                document.documentElement.classList.remove('dark');
+                if (window.globeRenderer) window.globeRenderer.setDark(0);
+            }
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                localStorage.theme = 'light';
+            } else {
+                localStorage.theme = 'dark';
+            }
+            updateTheme();
+        });
+
+        // 2. WebGL Globe Render Engine
+        let phi = 0;
+        let canvas = document.getElementById("earthCanvas");
+        let isDark = document.documentElement.classList.contains('dark') ? 1 : 0;
+        
+        // Expose a controller object so theme switcher can update the globe natively without rebuilding it
+        window.globeRenderer = {
+            setDark: (val) => { isDark = val; }
+        };
+
+        const globe = createGlobe(canvas, {
+            devicePixelRatio: 2,
+            width: 1600,
+            height: 1600,
+            phi: 0,
+            theta: 0,
+            dark: isDark,
+            diffuse: 1.2,
+            mapSamples: 24000,
+            mapBrightness: 6,
+            baseColor: [0.1, 0.15, 0.25], // Muted globe for dark, bright for light
+            markerColor: [0.1, 0.8, 1], // Cyan markers
+            glowColor: [0.1, 0.15, 0.3], // Subtle blue ambient glow
+            markers: [
+                { location: [20.5937, 78.9629], size: 0.1 }, // India
+                { location: [37.0902, -95.7129], size: 0.1 }, // USA
+                { location: [51.5072, 0.1276], size: 0.1 }, // UK
+                { location: [35.6895, 139.6917], size: 0.1 } // Japan
+            ],
+            onRender: (state) => {
+                state.dark = window.globeRenderer ? isDark : state.dark;
+                state.phi = phi;
+                phi += 0.003;
+            }
+        });
+    </script>
+</body>
+</html>
